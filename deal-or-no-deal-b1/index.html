@@ -58,7 +58,22 @@ li{margin:5px 0}
 .card .vote button.nod.on{background:var(--burg);color:#fff;border-color:var(--burg)}
 s{color:#8a8f99}
 .tip{font-size:14px;color:#6b7280;margin-top:4px}
-</style></head><body><div class="wrap">
+.vid{position:relative;padding-top:56.25%;border-radius:10px;overflow:hidden;margin:8px 0 10px;background:#000}
+.vid iframe{position:absolute;inset:0;width:100%;height:100%;border:0}
+.say{list-style:none;padding:0}.say li{display:flex;align-items:center;gap:10px}
+.spk{width:34px;height:34px;border-radius:50%;border:0;background:var(--navy);color:#fff;cursor:pointer;font-size:13px;flex:none}
+.spk.on{background:var(--burg)}
+.timer{position:fixed;right:14px;bottom:14px;background:var(--navy);color:#fff;border-radius:14px;padding:10px 12px;z-index:9;box-shadow:0 6px 20px rgba(0,0,0,.18);width:170px}
+.tt{font-family:Lora,serif;font-size:30px;text-align:center;font-weight:600}
+.timer.end .tt{color:#F5B7C3}
+.tb{display:flex;gap:4px;justify-content:center;align-items:center;margin-top:6px;font-size:13px}
+.tb button{background:#fff;color:var(--navy);border:0;border-radius:6px;padding:4px 8px;font-weight:700;cursor:pointer;font-family:inherit}
+.tb button.on{background:var(--burg);color:#fff}
+@media(max-width:600px){.timer{width:140px;padding:8px}.tt{font-size:24px}}
+</style></head><body><div class="timer" id="timer"><div class="tt" id="tdisp">3:00</div>
+<div class="tb"><button data-m="1">1</button><button data-m="2">2</button><button data-m="3">3</button><button data-m="5">5</button><span>min</span></div>
+<div class="tb"><button id="tgo">Start</button><button id="trs">Reset</button></div></div>
+<div class="wrap">
 
 <div class="hero"><h1>Deal or no deal?</h1><p>Consume less · spend less · save more · B1</p></div>
 
@@ -78,11 +93,11 @@ s{color:#8a8f99}
 <button class="check">Check</button><button class="reset">Reset</button><span class="score"></span></section>
 
 <section><h2><span class="num">4</span>Watch and listen</h2>
-<p><span class="lbl">A.</span> Watch 0:00–0:39. What is the video about?</p>
+<p><span class="lbl">A.</span> Watch 0:00–0:39. What is the video about?</p><div class="vid"><iframe src="https://www.youtube-nocookie.com/embed/54YYt5K6XHw?start=0&end=39&rel=0" allow="autoplay; encrypted-media; fullscreen" allowfullscreen></iframe></div>
 <div id="mcq"></div>
 <button class="check" id="mcqc">Check</button><span class="score" id="mcqs"></span>
 
-<p style="margin-top:18px"><span class="lbl">B.</span> Listen (3:42–5:18). True or false?</p>
+<p style="margin-top:18px"><span class="lbl">B.</span> Listen (3:42–5:18). True or false?</p><div class="vid"><iframe src="https://www.youtube-nocookie.com/embed/54YYt5K6XHw?start=222&end=318&rel=0" allow="autoplay; encrypted-media; fullscreen" allowfullscreen></iframe></div>
 <div id="tf"></div>
 <button class="check" id="tfc">Check</button><span class="score" id="tfs"></span>
 
@@ -94,10 +109,9 @@ s{color:#8a8f99}
 <button class="check">Check</button><button class="reset">Reset</button><span class="score"></span></div></section>
 
 <section><h2><span class="num">5</span>Sounds: weak <i>&nbsp;of</i></h2>
-<p>Listen at 4:35: <i>all of a sudden</i>. Can you hear <i>of</i>?</p>
+<p>Listen at 4:35: <i>all of a sudden</i>. Can you hear <i>of</i>?</p><div class="vid"><iframe src="https://www.youtube-nocookie.com/embed/54YYt5K6XHw?start=272&end=280&rel=0" allow="autoplay; encrypted-media; fullscreen" allowfullscreen></iframe></div>
 <div class="box blush"><i>of</i> is very short, like <span class="ipa">/ə/</span>: <i>all of a sudden</i> → <span class="ipa">/ɔːlə ˈsʌdn/</span></div>
-<p>Say these quickly:</p>
-<ul><li>I spent <b>a lot of</b> money.</li><li>It’s <b>kind of</b> nice.</li><li>It’s <b>one of my</b> favourite things.</li><li>I wore it <b>a couple of</b> times.</li><li><b>All of a sudden</b>, it was cheap.</li><li><b>Most of</b> my clothes are black.</li></ul></section>
+<p>Listen and repeat quickly:</p><ul class="say"><li><button class="spk" aria-label="Listen">▶</button> <span>I spent <b>a lot of</b> money.</span></li><li><button class="spk" aria-label="Listen">▶</button> <span>It’s <b>kind of</b> nice.</span></li><li><button class="spk" aria-label="Listen">▶</button> <span>It’s <b>one of my</b> favourite things.</span></li><li><button class="spk" aria-label="Listen">▶</button> <span>I wore it <b>a couple of</b> times.</span></li><li><button class="spk" aria-label="Listen">▶</button> <span><b>All of a sudden</b>, it was cheap.</span></li><li><button class="spk" aria-label="Listen">▶</button> <span><b>Most of</b> my clothes are black.</span></li></ul></section>
 
 <section id="yn"><h2><span class="num">6</span>Saying yes and no</h2>
 <p>Read. Does <b>B</b> say YES or NO? Put the phrases in the right column.</p>
@@ -175,5 +189,19 @@ $('#yn [data-dlg]').innerHTML=DL.map(d=>`<li><b class="a">A:</b> ${d[0]} <b clas
 const CARDS=[["A cashmere jumper: <s>£148</s> £50. It’s not your colour.","because"],["A health check-up at a private clinic: 50% off this month.","plus"],["The face cream everyone on Instagram is talking about.","to be honest"],["10 massages for the price of 6. You pay for all of them today.","the thing is"],["A dress for a wedding. Nobody has invited you yet.","I mean"],["Teeth whitening: half price, today only.","but"],["A French course for beginners: pay for a year and save 30%.","so"],["A new phone. Your phone works well.","actually"],["A weekend in Istanbul. You fly on Friday.","that’s why"],["A gym membership: 40% off if you pay today.","as well"],["Business class on your next flight.","anyway"],["Concert tickets for Friday. All your friends are going.","also"]];
 $('#cards').innerHTML=CARDS.map(([t,h],i)=>`<div class="card"><div><span class="n">${i+1}</span> ${t}</div><div class="hint">${h}</div><div class="vote"><button class="deal">Deal</button><button class="nod">No deal</button></div></div>`).join('');
 $$('#cards .card').forEach(c=>{const [d,n]=$$('button',c);d.onclick=()=>{d.classList.toggle('on');n.classList.remove('on')};n.onclick=()=>{n.classList.toggle('on');d.classList.remove('on')}});
+
+// TTS
+let gbVoice=null;function pickVoice(){const v=speechSynthesis.getVoices();gbVoice=v.find(x=>x.lang==='en-GB'&&/female|Serena|Kate|Libby|Sonia|Martha/i.test(x.name))||v.find(x=>x.lang==='en-GB')||v.find(x=>x.lang.startsWith('en'))}
+if('speechSynthesis' in window){pickVoice();speechSynthesis.onvoiceschanged=pickVoice}
+$$('.say li').forEach(li=>{const b=$('.spk',li);b.onclick=()=>{if(!('speechSynthesis' in window))return;speechSynthesis.cancel();const u=new SpeechSynthesisUtterance($('span',li).textContent);u.lang='en-GB';if(gbVoice)u.voice=gbVoice;u.rate=.95;b.classList.add('on');u.onend=()=>b.classList.remove('on');speechSynthesis.speak(u)}});
+// Timer
+(function(){let total=180,left=180,iv=null;const d=$('#tdisp'),go=$('#tgo'),box=$('#timer');
+function show(){d.textContent=Math.floor(left/60)+':'+String(left%60).padStart(2,'0')}
+function beep(){try{const a=new (window.AudioContext||window.webkitAudioContext)();[0,.35,.7].forEach(t=>{const o=a.createOscillator(),g=a.createGain();o.frequency.value=880;o.connect(g);g.connect(a.destination);g.gain.setValueAtTime(.25,a.currentTime+t);g.gain.exponentialRampToValueAtTime(.001,a.currentTime+t+.3);o.start(a.currentTime+t);o.stop(a.currentTime+t+.3)})}catch(e){}}
+function stop(){clearInterval(iv);iv=null;go.textContent='Start'}
+go.onclick=()=>{if(iv){stop();return}if(left<=0){left=total;box.classList.remove('end')}go.textContent='Pause';iv=setInterval(()=>{left--;show();if(left<=0){stop();box.classList.add('end');beep()}},1000)};
+$('#trs').onclick=()=>{stop();left=total;box.classList.remove('end');show()};
+$$('.tb button[data-m]').forEach(b=>b.onclick=()=>{stop();$$('.tb button[data-m]').forEach(x=>x.classList.remove('on'));b.classList.add('on');total=left=+b.dataset.m*60;box.classList.remove('end');show()});
+$('.tb button[data-m="3"]').classList.add('on');show()})();
 </script>
 </body></html>
