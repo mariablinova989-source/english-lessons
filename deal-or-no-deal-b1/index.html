@@ -70,6 +70,14 @@ s{color:#8a8f99}
 .tb button{background:#fff;color:var(--navy);border:0;border-radius:6px;padding:4px 8px;font-weight:700;cursor:pointer;font-family:inherit}
 .tb button.on{background:var(--burg);color:#fff}
 @media(max-width:600px){.timer{width:140px;padding:8px}.tt{font-size:24px}}
+.nm{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:8px;margin:8px 0}
+.nm input{padding:9px 12px;border:1.5px solid var(--line);border-radius:8px;font-size:16px;font-family:inherit}
+.next{display:flex;align-items:center;gap:6px;flex-wrap:wrap;margin-top:6px}
+.next .check,.next .reset{margin-top:0}
+.big{font-family:Lora,serif;font-size:24px;color:var(--burg);font-weight:600;margin-left:8px}
+.card .who{font-size:14px;font-weight:700;color:var(--navy);background:var(--sky);border-radius:12px;padding:2px 10px;align-self:flex-start}
+.card.pick{outline:3px solid var(--burg);box-shadow:0 0 0 6px var(--blush)}
+.card.done{opacity:.45}
 </style></head><body><div class="timer" id="timer"><div class="tt" id="tdisp">3:00</div>
 <div class="tb"><button data-m="1">1</button><button data-m="2">2</button><button data-m="3">3</button><button data-m="5">5</button><span>min</span></div>
 <div class="tb"><button id="tgo">Start</button><button id="trs">Reset</button></div></div>
@@ -77,6 +85,11 @@ s{color:#8a8f99}
 
 <div class="hero"><h1>Deal or no deal?</h1><p>Consume less · spend less · save more · B1</p></div>
 
+<section id="names"><h2><span class="num">0</span>Before we start: your names</h2>
+<p>Write the names of everyone in the group.</p>
+<div class="nm"><input placeholder="Name 1"><input placeholder="Name 2"><input placeholder="Name 3"><input placeholder="Name 4"></div>
+<button class="check" id="nsave">Save names</button><span class="score" id="nmsg"></span>
+<div class="next"><button class="reset" id="who">Who’s next?</button><span id="whoname" class="big"></span></div></section>
 <section><h2><span class="num">1</span>Warm-up: Best buy and regret</h2>
 <p>Think about this year.</p>
 <ul><li>What was your best buy? Why?</li><li>What do you <b>regret</b> buying? Why?</li></ul></section>
@@ -124,6 +137,7 @@ s{color:#8a8f99}
 <section><h2><span class="num">7</span>Deal or no deal?</h2>
 <p>Would you buy it? Say YES or NO with a phrase from section 6. Then give a reason with the word under the offer.</p>
 <div class="box"><i><b>I’ll pass.</b> It’s a good price, <b>but</b> it’s not my colour.</i></div>
+<div class="next"><button class="check" id="rnd">Random card</button><button class="reset" id="who2">Who’s next?</button><span id="whoname2" class="big"></span></div>
 <div class="cards" id="cards"></div>
 <div class="box" style="margin-top:14px"><b>Discuss:</b><ul><li>What do you spend most money on: clothes, trips or fun things?</li><li>What did you buy and never use?</li></ul></div></section>
 
@@ -203,5 +217,18 @@ go.onclick=()=>{if(iv){stop();return}if(left<=0){left=total;box.classList.remove
 $('#trs').onclick=()=>{stop();left=total;box.classList.remove('end');show()};
 $$('.tb button[data-m]').forEach(b=>b.onclick=()=>{stop();$$('.tb button[data-m]').forEach(x=>x.classList.remove('on'));b.classList.add('on');total=left=+b.dataset.m*60;box.classList.remove('end');show()});
 $('.tb button[data-m="3"]').classList.add('on');show()})();
+
+// Names
+const NKEY='don-b1-names';let NAMES=[];try{NAMES=JSON.parse(localStorage.getItem(NKEY)||'[]')}catch(e){}
+const ins=$$('#names input');ins.forEach((i,k)=>i.value=NAMES[k]||'');
+function labelCards(){$$('#cards .card').forEach((c,i)=>{let w=$('.who',c);if(!NAMES.length){w&&w.remove();return}if(!w){w=document.createElement('div');w.className='who';c.prepend(w)}w.textContent=NAMES[i%NAMES.length]})}
+let pool=[];function whoNext(el){if(!NAMES.length){el.textContent='Add names first ↑';return}if(!pool.length)pool=shuffle(NAMES);const n=pool.pop();$('#whoname').textContent=n;$('#whoname2').textContent=n}
+$('#nsave').onclick=()=>{NAMES=ins.map(i=>i.value.trim()).filter(Boolean);try{localStorage.setItem(NKEY,JSON.stringify(NAMES))}catch(e){}pool=[];labelCards();$('#nmsg').textContent=NAMES.length?'Saved ✓':''};
+$('#who').onclick=()=>whoNext($('#whoname'));$('#who2').onclick=()=>whoNext($('#whoname2'));
+labelCards();
+// Random card
+let left=[];$('#rnd').onclick=()=>{const cs=$$('#cards .card');if(!left.length){left=shuffle(cs.map((_,i)=>i));cs.forEach(c=>c.classList.remove('done','pick'))}
+  cs.forEach(c=>{if(c.classList.contains('pick')){c.classList.remove('pick');c.classList.add('done')}});
+  const c=cs[left.pop()];c.classList.add('pick');c.scrollIntoView({behavior:'smooth',block:'center'});const w=$('.who',c);if(w){$('#whoname2').textContent=w.textContent}};
 </script>
 </body></html>
