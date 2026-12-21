@@ -1,0 +1,124 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Advent calendar: B2 revision</title>
+<meta name="claude:search" content="An advent calendar of 24 doors for revising English vocabulary and grammar at B2 level. Each door opens a short revision task with a button that shows the answer. Calm navy, burgundy and white design. Also called a revision game or Christmas calendar for an English class.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Source+Serif+4:opsz,wght@8..60,500;8..60,600&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#0f1826);--ink:light-dark(#16202e,#e9edf3);--navy:light-dark(#1f3a5f,#2c4e7c);--bur:light-dark(#7a1f35,#9b3550);--soft:light-dark(#eef2f7,#18243a);--line:light-dark(#d5dde8,#2a3a55);--muted:light-dark(#5a6678,#a8b3c4)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Inter,system-ui,sans-serif;overflow-x:clip}
+h1,h2{font-family:"Source Serif 4",Georgia,serif;font-weight:600;line-height:1.08;margin:0}
+button{font:inherit;cursor:pointer}
+button:focus-visible{outline:3px solid var(--bur);outline-offset:2px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<script>window.MODE="student"</script>
+<style>
+header{background:var(--navy);color:#fff;padding:36px 20px 30px}
+header div{max-width:1100px;margin:0 auto;display:flex;flex-wrap:wrap;align-items:end;justify-content:space-between;gap:16px}
+header h1{font-size:clamp(32px,5vw,50px)}
+header p{margin:8px 0 0;opacity:.85}
+#reset{background:transparent;color:#fff;border:1px solid rgba(255,255,255,.5);border-radius:8px;padding:10px 16px;min-height:44px}
+main{max-width:1100px;margin:0 auto;padding:28px 16px 48px}
+#grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(130px,1fr));gap:12px}
+.door{position:relative;aspect-ratio:1;border:0;border-radius:10px;background:var(--navy);color:#fff;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;transition:transform .15s}
+.door:nth-child(3n){background:var(--bur)}
+.door:hover{transform:translateY(-2px)}
+.door b{font:600 clamp(34px,6vw,46px)/1 "Source Serif 4",Georgia,serif}
+.door span{font-size:13px;opacity:.85}
+.door.open{background:var(--soft);color:var(--muted);border:1px dashed var(--line)}
+.door.open::after{content:"✓";position:absolute;top:8px;right:12px;color:var(--bur);font-weight:600}
+</style>
+<header><div>
+<section><h1>Advent calendar</h1><p>24 doors · everything we learnt this term</p></section>
+
+</div></header>
+<main><div id="grid"></div></main>
+
+<style>
+#modal{position:fixed;inset:0;background:rgba(10,18,30,.55);display:none;align-items:center;justify-content:center;padding:16px;z-index:9}
+#modal.on{display:flex}
+.card{background:var(--bg);color:var(--ink);border-radius:14px;max-width:620px;width:100%;max-height:90vh;overflow:auto;border-top:8px solid var(--bur)}
+.card .top{display:flex;justify-content:space-between;align-items:center;padding:18px 22px 0}
+.tag{font-size:13px;color:var(--bur);font-weight:600}
+#x{border:0;background:var(--soft);color:var(--ink);border-radius:50%;width:44px;height:44px;font-size:20px}
+.body{padding:6px 22px 22px}
+.body h2{font-size:30px;color:var(--navy);margin-bottom:10px}
+:root[data-theme=dark] .body h2{color:#9fbbe0}
+@media (prefers-color-scheme:dark){:root:not([data-theme=light]) .body h2{color:#9fbbe0}}
+.q{font-size:17px}
+.q ol,.q ul{padding-left:22px;margin:8px 0}
+.q li{margin:4px 0}
+.q em{color:var(--muted)}
+#show{margin-top:14px;background:var(--navy);color:#fff;border:0;border-radius:8px;padding:10px 18px;min-height:44px}
+#ans{display:none;margin-top:14px;background:var(--soft);border-left:4px solid var(--bur);padding:12px 16px;border-radius:6px}
+#ans.on{display:block}
+#ans ol{padding-left:22px;margin:4px 0}
+.gap{font:inherit;font-size:16px;width:9em;border:0;border-bottom:2px solid var(--navy);background:var(--soft);color:var(--ink);padding:2px 6px;border-radius:4px 4px 0 0}
+.box{display:block;width:100%;min-height:110px;margin-top:12px;font:inherit;font-size:16px;padding:10px;border:1px solid var(--line);border-radius:8px;background:var(--soft);color:var(--ink)}
+.gap:focus,.box:focus{outline:2px solid var(--bur)}
+.student #show,.student #ans{display:none!important}
+</style>
+<div id="modal" role="dialog" aria-modal="true" aria-labelledby="mt">
+<div class="card">
+<div class="top"><span class="tag" id="topic"></span><button id="x" type="button" aria-label="Close">×</button></div>
+<div class="body"><h2 id="mt"></h2><div class="q" id="q"></div>
+<button id="show" type="button">Show answer</button><div id="ans"></div></div>
+</div></div>
+
+<script>
+{
+const T=[
+{t:"Charisma",q:`Fill in the gaps. Agree or disagree?<ol><li>Introverts can't really put people at ______.</li><li>We're drawn ______ people who are a bit mysterious, not to the nice ones.</li><li>Confident women often come ______ as arrogant. Confident men don't.</li></ol>`,a:`<ol><li>ease</li><li>to</li><li>across</li></ol>`},
+{t:"Yes or no?",q:`YES or NO?<ul><li>Hard pass.</li><li>Count me in!</li><li>I'll give it a miss.</li><li>Go on then.</li><li>I can live without it.</li><li>I'm sold.</li></ul>`,a:`YES: Count me in!, Go on then., I'm sold.<br>NO: Hard pass., I'll give it a miss., I can live without it.`},
+{t:"Gifts",q:`Fill in the gaps. Agree or disagree?<ol><li>Only your mum really knows you inside ______.</li><li>Adults who tear ______ at films are a bit too sensitive.</li><li>Saying "Bless her, she ______" about a gift is passive-aggressive.</li><li>Being lost for ______ is better than pretending you love a present.</li></ol>`,a:`<ol><li>out</li><li>up</li><li>tried</li><li>words</li></ol>`},
+{t:"Linkers",q:`Find the mistake and correct it.<br><br><em>Living in a big city is exciting. On top of that, it's really expensive.</em>`,a:`<em>On top of that</em> adds a point in the same direction. Here we need a different view:<br><b>Then again / Mind you</b>, it's really expensive.`},
+{t:"would",q:`Which sentence is wrong? Why?<ol><li>Every Sunday my grandma would make pancakes.</li><li>We would have a big black dog called Bim.</li><li>My cousins would come over and we'd play cards.</li></ol>`,a:`Sentence 2. <em>Have</em> here is a state, not a repeated action.<br><b>We had / We used to have</b> a big black dog.`},
+{t:"take",q:`Fill in the gaps. Agree or disagree?<ol><li>Most health advice on Instagram should be taken with a ______ of salt.</li><li>Working from home takes a ______ on your social life.</li><li>Our generation takes travelling for ______.</li><li>If a friend criticises your outfit, don't take it ______.</li></ol>`,a:`<ol><li>pinch</li><li>toll</li><li>granted</li><li>personally</li></ol>`},
+{t:"Glimmers",q:`Complete the words. Agree or disagree?<ol><li>Life is mostly m______, and that's absolutely fine.</li><li>You can't s______ a meal if your phone is on the table.</li><li>Scrolling is the best way to t______ your mind off work.</li><li>Happy moments go u______ because we're always in a rush.</li></ol>`,a:`<ol><li>mundane</li><li>savour</li><li>take</li><li>unnoticed</li></ol>`},
+{t:"Networking",q:`Fill in the gaps. Agree or disagree?<ol><li>Reaching ______ to a stranger on LinkedIn is a bit weird.</li><li>You can't build a career without ______ your network.</li><li>Messaging a dormant ______ only when you need something is rude.</li></ol>`,a:`<ol><li>out</li><li>expanding</li><li>tie</li></ol>`},
+{t:"Reported speech",q:`Report it.<ol><li>"I'll get back to you next week," she said.</li><li>"I can't understand how to fix this," he said.</li></ol>`,a:`<ol><li>She said she <b>would</b> get back to me <b>the following week</b>.</li><li>He said he <b>couldn't</b> understand how to fix <b>it</b>.</li></ol>`},
+{t:"get",q:`Fill in the gaps. Agree or disagree?<ol><li>People who talk loudly on the phone in public really get ______ my nerves.</li><li>You can get the ______ of any language in a year if you really try.</li><li>In meetings, people should get to the ______ in two minutes or leave.</li></ol>`,a:`<ol><li>on</li><li>hang</li><li>point</li></ol>`},
+{t:"Curiosity",q:`Choose the right option. Agree or disagree?<ol><li>Out of / Because of curiosity, everyone should live abroad at least once.</li><li>Reading spoilers to satisfy / enjoy your curiosity ruins the whole series.</li><li>It's a waste of / in time to learn things that have nothing to do with your life.</li></ol>`,a:`<ol><li>Out of</li><li>satisfy</li><li>a waste of</li></ol>`},
+{t:"Sleep",q:`Fill in the gaps. Agree or disagree?<ol><li>If you're dead on your ______ after work every day, your job is the problem, not you.</li><li>Anyone who says they slept like a ______ after five hours of sleep is lying.</li><li>People who take a ______ in the afternoon are just lazy.</li><li>Being a light ______ is a superpower, not a problem.</li></ol>`,a:`<ol><li>feet</li><li>log</li><li>nap</li><li>sleeper</li></ol>`},
+{t:"Vague language",q:`Make it less exact.<ol><li>We arrived at 10:47.</li><li>There were 23 people at the table.</li><li>We ate Olivier, herring and pickles.</li></ol>`,a:`For example:<ol><li>We arrived at about eleven / elevenish.</li><li>There were twenty or so people.</li><li>We ate Olivier, herring and stuff like that.</li></ol>`},
+{t:"must have + V3",q:`Make a guess about the past.<ol><li>The presents appeared under the tree while we were asleep. My parents ______.</li><li>The salad bowl was empty by 11 pm. Someone ______.</li></ol>`,a:`<ol><li>must have put them there</li><li>must have eaten it all</li></ol>`},
+{t:"Main point first",q:`Start with <b>What…</b> or <b>The thing…</b><ol><li>I loved the fireworks most of all.</li><li>I miss the feeling of magic.</li></ol>`,a:`<ol><li>What I loved most of all was the fireworks.</li><li>The thing I miss is the feeling of magic.</li></ol>`},
+{t:"Annoying habits",q:`Rewrite with <b>was / were always + -ing</b>.<ol><li>My brother kept eating the chocolates.</li><li>My aunt asked everyone when they were getting married.</li></ol>`,a:`<ol><li>My brother was always eating the chocolates.</li><li>My aunt was always asking everyone when they were getting married.</li></ol>`},
+{t:"Charisma",q:`These definitions aren't quite right. Correct them.<ol><li><b>Suss someone out</b>: to have no idea what someone is like.</li><li><b>Create distance</b>: to move away from someone physically.</li></ol>`,a:`<ol><li>to <b>figure out</b> what someone is like</li><li>to move away from someone physically <b>or emotionally</b></li></ol>`},
+{t:"Gifts",q:`Your boss gives you a huge set of scented candles. You hate strong smells. What do you say to your friend later? Use two phrases.`,a:`For example: <em>They're not really my thing, but I had to pretend I loved them. Bless her, she tried! It's the thought that counts.</em>`},
+{t:"Sounds",q:`Say these quickly. What happens to <b>of</b>?<ul><li>All of a sudden, it looked like a good deal.</li><li>I spent a lot of money last month.</li><li>It's one of the best things I've ever bought.</li></ul>`,a:`<em>of</em> becomes a weak /əv/ or just /ə/: <b>all of a sudden</b> → /ɔːləə ˈsʌdn/, <b>a lot of</b> → /ə ˈlɒtə/.`},
+{t:"Deal or no deal?",q:`React to the offer. Then explain with <b>the thing is / mind you / given that</b>.<br><br><em>A year at a new gym: 40% off if you pay today.</em>`,a:`For example: <em>Hard pass. The thing is, I never go after February. Mind you, 40% off isn't bad.</em>`},
+{t:"Rules",q:`Fill in the gaps. Agree or disagree?<ol><li>Kids shouldn't be ______ to have a smartphone before 14.</li><li>Phones should be ______ at the dinner table.</li><li>Most airport rules need ______ (change).</li></ol>`,a:`<ol><li>allowed / permitted</li><li>forbidden / not allowed</li><li>changing / to be changed</li></ol>`},
+{t:"get",q:`Fill in the gaps. Agree or disagree?<ol><li>You never really get ______ your first love.</li><li>Big family get-______ at New Year are more stressful than fun.</li><li>Siblings who didn't get ______ as kids never become really close.</li></ol>`,a:`<ol><li>over</li><li>togethers</li><li>along</li></ol>`},
+{t:"Glimmers",q:`Answer the questions.<ul><li>What's one glimmer from this week?</li><li>What helps you take your mind off work?</li><li>What usually goes unnoticed in your city?</li></ul>`,a:`Open answers. Try to use <em>savour, brighten up, go unnoticed, hold on to</em>.`},
+{t:"The last door",q:`Answer with at least three phrases from this term.<ul><li>What was the best moment of 2026?</li><li>What will you never take for granted again?</li><li>Who puts you at ease?</li></ul>`,a:`Open answers. Happy New Year! 🎄`}
+];
+const order=[7,14,2,19,11,23,5,16,9,1,21,13,4,18,24,8,12,3,20,15,6,22,10,17];
+const STUDENT=window.MODE==="student";if(STUDENT)document.body.classList.add("student");const K="advent-b2-open";let typed={};try{typed=JSON.parse(localStorage.getItem(K+"-typed")||"{}")}catch(e){}
+let opened=[];
+try{opened=JSON.parse(localStorage.getItem(K)||"[]")}catch(e){}
+const save=()=>{try{localStorage.setItem(K,JSON.stringify(opened))}catch(e){}};
+const grid=document.getElementById("grid"),modal=document.getElementById("modal"),ans=document.getElementById("ans");
+const draw=()=>{grid.innerHTML=order.map(n=>`<button class="door${opened.includes(n)?" open":""}" data-n="${n}" type="button" aria-label="Door ${n}"><b>${n}</b><span>${opened.includes(n)?T[n-1].t:"open me"}</span></button>`).join("")};
+let last=null;
+const open=n=>{const d=T[n-1];document.getElementById("topic").textContent="Door "+n;document.getElementById("mt").textContent=d.t;let h=d.q;if(STUDENT){let i=0;h=h.replace(/______/g,()=>`<input class="gap" data-i="${i++}" aria-label="Answer ${i}">`);if(!i)h+=`<textarea class="box" data-i="0" aria-label="Your answer" placeholder="Your answer"></textarea>`}document.getElementById("q").innerHTML=h;if(STUDENT){const v=typed[n]||{};document.querySelectorAll("#q [data-i]").forEach(e=>{e.value=v[e.dataset.i]||"";e.addEventListener("input",()=>{(typed[n]=typed[n]||{})[e.dataset.i]=e.value;try{localStorage.setItem(K+"-typed",JSON.stringify(typed))}catch(x){}})})}ans.innerHTML=d.a;ans.classList.remove("on");modal.classList.add("on");(STUDENT&&document.querySelector("#q [data-i]")||document.getElementById("x")).focus();if(!opened.includes(n)){opened.push(n);save();draw()}};
+const close=()=>{modal.classList.remove("on");if(last){const b=grid.querySelector(`[data-n="${last}"]`);b&&b.focus()}};
+grid.addEventListener("click",e=>{const b=e.target.closest(".door");if(b){last=+b.dataset.n;open(last)}});
+document.getElementById("x").addEventListener("click",close);
+modal.addEventListener("click",e=>{if(e.target===modal)close()});
+document.addEventListener("keydown",e=>{if(e.key==="Escape"&&modal.classList.contains("on"))close()});
+document.getElementById("show").addEventListener("click",()=>ans.classList.toggle("on"));
+document.getElementById("reset")?.addEventListener("click",()=>{opened=[];save();draw()});
+draw();
+}
+</script>
+</body>
+</html>
