@@ -29,8 +29,8 @@
 </div>
 </div></div>
 
-<script src="tasks.js"></script>
-<script src="config.js"></script>
+<script src="tasks.js?v=3"></script>
+<script src="config.js?v=3"></script>
 <script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-app-compat.js"></script>
 <script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-database-compat.js"></script>
 <script>
@@ -49,7 +49,7 @@ try{
   const c=window.FIREBASE_CONFIG||{};
   if(!c.databaseURL) throw new Error("no config");
   firebase.initializeApp(c);db=firebase.database();
-}catch(e){$("status").hidden=false;$("status").textContent="Firebase isn't set up yet, so students' answers won't arrive. Fill in config.js.";}
+}catch(e){$("status").hidden=false;$("status").textContent="Firebase isn't set up yet, so students' answers won't arrive. Fill in config.js. ("+(typeof firebase==="undefined"?"Firebase script didn't load: check VPN / internet":!window.FIREBASE_CONFIG?"config.js didn't load":e.message)+")";}
 
 const draw=()=>{$("grid").innerHTML=order.map(n=>`<button class="door${opened.includes(n)?" open":""}" data-n="${n}" type="button" aria-label="Door ${n}"><b>${n}</b><span>${opened.includes(n)?esc(T[n-1].t):"open me"}</span></button>`).join("")};
 
